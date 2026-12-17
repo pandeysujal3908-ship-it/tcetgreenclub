@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCET Green Club — Eco-Tech Botanical Portal</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — ECO-TECH BOTANICAL PARCHMENT THEME
+       ===================================================================== */
+    :root {
+      --parchment-bg: #F6F3EB;
+      --parchment-alt: #EFEAE0;
+      --parchment-card: #FCFBF7;
+      --forest: #1B4332;
+      --forest-deep: #122E22;
+      --sage: #40916C;
+      --leaf: #52B788;
+      --mint-tint: #E6F2EC;
+      --charcoal: #1E2421;
+      --muted: #525E58;
+      --gold: #C9A24D;
+      --gold-soft: #F3EAD3;
+      --border: #D9D1C1;
+      --border-soft: #E5DED0;
+      --danger: #9B2C2C;
+      --shadow-sm: 0 2px 10px rgba(27, 67, 50, 0.06);
+      --shadow-md: 0 10px 28px rgba(27, 67, 50, 0.10);
+      --shadow-lg: 0 20px 48px rgba(18, 46, 34, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --transition: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--parchment-bg);
+      color: var(--charcoal);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(rgba(27, 67, 50, 0.035) 1px, transparent 1px),
+        radial-gradient(rgba(201, 162, 77, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: var(--font-serif);
+      color: var(--forest-deep);
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 76px 0;
+      position: relative;
+    }
+
+    .section-alt {
+      background-color: var(--parchment-alt);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    /* Section Header */
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(201, 162, 77, 0.45);
+      color: var(--forest-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition), border-color var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--forest), #255A44);
+      color: #FCFBF7;
+      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.24);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(27, 67, 50, 0.32);
+    }
+
+    .btn-secondary {
+      background: var(--parchment-card);
+      color: var(--forest);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--sage);
+      background: var(--mint-tint);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #C9A24D, #B58E38);
+      color: #16241D;
+      box-shadow: 0 6px 16px rgba(201, 162, 77, 0.28);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(201, 162, 77, 0.38);
+    }
+
+    .btn-sm {
+      padding: 8px 15px;
+      font-size: 0.85rem;
+    }
+
+    /* =====================================================================
+       2. SCROLL REVEAL & KEYFRAME ANIMATIONS
+       ===================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(5deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(14px) rotate(-6deg); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.25); }
+    }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       3. STICKY GLASSMORPHISM NAVBAR
+       ===================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(246, 243, 235, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(217, 209, 193, 0.8);
+      transition: box-shadow var(--transition), background var(--transition);
+    }
+
+    .navbar.scrolled {
+      box-shadow: var(--shadow-sm);
+      background: rgba(246, 243, 235, 0.96);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--forest-deep);
+      font-size: 1.15rem;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--forest), var(--sage));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .nav-links a:hover {
+      background: var(--mint-tint);
+      color: var(--forest);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 8px;
+      border-radius: 999px;
+      background: var(--mint-tint);
+      border: 1px solid rgba(64, 145, 108, 0.35);
+      color: var(--forest-deep);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .user-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .hamburger {
+      display: none;
+      background: var(--parchment-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--forest);
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 20px 20px;
+      background: var(--parchment-card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .mobile-menu a:hover {
+      background: var(--mint-tint);
+      color: var(--forest);
+    }
+
+    /* =====================================================================
+       4. HERO SECTION & FLOATING BOTANICAL SVG ACCENTS
+       ===================================================================== */
+    .hero {
+      padding: 64px 0 56px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(180deg, #F6F3EB 0%, #EFEAE0 100%);
+    }
+
+    .hero-float {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.22;
+      z-index: 0;
+    }
+
+    .hero-float.one {
+      top: 18px;
+      left: -30px;
+      width: 190px;
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+
+    .hero-float.two {
+      bottom: 10px;
+      right: -25px;
+      width: 220px;
+      animation: floatReverse 11s ease-in-out infinite;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+      color: var(--forest-deep);
+      margin-bottom: 18px;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-title span {
+      color: var(--sage);
+      position: relative;
+    }
+
+    .hero-desc {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 26px;
+      max-width: 560px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    /* Countdown Widget */
+    .countdown-card {
+      background: var(--parchment-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      max-width: 520px;
+    }
+
+    .countdown-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--forest);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--mint-tint);
+      color: var(--forest);
+    }
+
+    .live-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--leaf);
+      animation: pulseDot 1.8s infinite;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .cd-box {
+      background: var(--parchment-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--forest-deep);
+      line-height: 1;
+    }
+
+    .cd-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+
+    /* Hero Visual Poster Slot (ready for assets/header.png & assets/poster.png) */
+    .hero-visual {
+      background: var(--parchment-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .asset-frame {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: linear-gradient(145deg, #1B4332 0%, #2D6A4F 55%, #163326 100%);
+      aspect-ratio: 4 / 4.3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .asset-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: relative;
+      z-index: 2;
+    }
+
+    .asset-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      color: #F6F3EB;
+      z-index: 1;
+    }
+
+    .asset-fallback h3 {
+      color: #F6F3EB;
+      font-size: 1.45rem;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    .asset-fallback p {
+      color: rgba(246, 243, 235, 0.85);
+      font-size: 0.9rem;
+      max-width: 280px;
+    }
+
+    .poster-chip {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      right: 24px;
+      z-index: 3;
+      background: rgba(252, 251, 247, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(201, 162, 77, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .poster-chip strong {
+      font-family: var(--font-serif);
+      color: var(--forest-deep);
+      font-size: 0.95rem;
+      display: block;
+    }
+
+    .poster-chip span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* =====================================================================
+       5. ANIMATED IMPACT STATS BAR
+       ===================================================================== */
+    .stats-bar {
+      margin-top: -28px;
+      position: relative;
+      z-index: 10;
+      padding: 0;
+    }
+
+    .stats-grid {
+      background: var(--forest-deep);
+      color: #F6F3EB;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(201, 162, 77, 0.4);
+      padding: 28px 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stat-item {
+      text-align: center;
+      position: relative;
+      padding: 6px 10px;
+    }
+
+    .stat-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: -10px;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background: rgba(246, 243, 235, 0.16);
+    }
+
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3vw, 2.45rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: rgba(246, 243, 235, 0.86);
+      margin-top: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    /* =====================================================================
+       6. 3-PART EVENTS PORTAL
+       ===================================================================== */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      background: var(--parchment-card);
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 999px;
+      max-width: 680px;
+      margin: 0 auto 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--charcoal);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .tab-btn:hover {
+      color: var(--forest);
+      background: var(--mint-tint);
+    }
+
+    .tab-btn.active {
+      background: var(--forest);
+      color: #FCFBF7;
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.25);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: tabFadeIn 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Filter Pills */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .filter-pill {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--parchment-card);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--sage);
+      color: var(--forest);
+    }
+
+    .filter-pill.active {
+      background: var(--mint-tint);
+      border-color: var(--sage);
+      color: var(--forest-deep);
+    }
+
+    /* Card Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--parchment-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(64, 145, 108, 0.5);
+    }
+
+    .card-art {
+      height: 150px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(252, 251, 247, 0.92);
+      color: var(--forest-deep);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-body h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.85rem;
+      color: var(--sage);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .card-body p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    /* Forms */
+    .form-card {
+      background: var(--parchment-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--forest-deep);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--parchment-bg);
+      color: var(--charcoal);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(64, 145, 108, 0.16);
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .locked-gate {
+      text-align: center;
+      padding: 46px 24px;
+      background: var(--parchment-card);
+      border: 1px dashed var(--gold);
+      border-radius: var(--radius-lg);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .locked-gate h3 {
+      margin: 14px 0 8px;
+      font-size: 1.45rem;
+    }
+
+    .locked-gate p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* =====================================================================
+       7. MAGAZINE SECTION ("THE GREEN PULSE")
+       ===================================================================== */
+    .mag-banner {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      background: var(--parchment-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 28px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mag-poster-slot {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, #1B4332, #40916C);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mag-poster-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: relative;
+      z-index: 2;
+    }
+
+    .mag-banner-content h3 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    .mag-banner-content p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* =====================================================================
+       8. REVIEW & PHOTO UPLOAD BAR + LIGHTBOX
+       ===================================================================== */
+    .review-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .star-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .star-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.65rem;
+      cursor: pointer;
+      color: #CFC7B7;
+      transition: transform 150ms ease, color 150ms ease;
+      line-height: 1;
+    }
+
+    .star-btn.active, .star-btn:hover {
+      color: var(--gold);
+      transform: scale(1.12);
+    }
+
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      text-align: center;
+      background: var(--parchment-bg);
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .upload-zone:hover {
+      border-color: var(--sage);
+      background: var(--mint-tint);
+    }
+
+    .upload-preview {
+      margin-top: 10px;
+      max-height: 140px;
+      border-radius: 8px;
+      margin-left: auto;
+      margin-right: auto;
+      display: none;
+    }
+
+    .review-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .review-item {
+      background: var(--parchment-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .review-stars {
+      color: var(--gold);
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+
+    .review-photo {
+      margin-top: 12px;
+      border-radius: 10px;
+      max-height: 190px;
+      width: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+      border: 1px solid var(--border-soft);
+      transition: transform var(--transition);
+    }
+
+    .review-photo:hover {
+      transform: scale(1.015);
+    }
+
+    /* =====================================================================
+       9. CONTACT US PANEL
+       ===================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background: var(--forest-deep);
+      color: #F6F3EB;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(201, 162, 77, 0.35);
+    }
+
+    .contact-info-card h3 {
+      color: #F6F3EB;
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-info-card p {
+      color: rgba(246, 243, 235, 0.82);
+      margin-bottom: 24px;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(82, 183, 136, 0.18);
+      border: 1px solid rgba(82, 183, 136, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--leaf);
+    }
+
+    .team-chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .team-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(201, 162, 77, 0.28);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .team-chip strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--gold);
+    }
+
+    .team-chip span {
+      font-size: 0.78rem;
+      color: rgba(246, 243, 235, 0.82);
+    }
+
+    /* =====================================================================
+       10. MODALS, LIGHTBOX & TOASTS
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 46, 34, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--parchment-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: tabFadeIn 240ms ease;
+    }
+
+    .modal-lg {
+      max-width: 680px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--parchment-bg);
+      color: var(--charcoal);
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--mint-tint);
+      color: var(--forest);
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 340px;
+    }
+
+    .toast {
+      background: var(--forest-deep);
+      color: #F6F3EB;
+      border-left: 4px solid var(--gold);
+      padding: 13px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.9rem;
+      animation: tabFadeIn 250ms ease;
+    }
+
+    /* Footer */
+    footer {
+      background: #142D22;
+      color: rgba(246, 243, 235, 0.8);
+      padding: 36px 0;
+      border-top: 2px solid var(--gold);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* =====================================================================
+       11. RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .mag-banner,
+      .review-layout,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat-item:nth-child(2)::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .nav-actions .btn-login-desktop {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        padding: 22px 16px;
+      }
+
+      .stat-item::after {
+        display: none;
+      }
+
+      .tabs-bar {
+        border-radius: var(--radius-md);
+      }
+
+      .tab-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       STICKY GLASSMORPHISM NAVBAR
+       ===================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="TCET Green Club Home">
+        <span class="brand-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F6F3EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </span>
+        <span>
+          TCET Green Club
+          <span class="brand-sub">Eco-Tech Initiative</span>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#events">Events Portal</a></li>
+          <li><a href="#magazine">Magazine</a></li>
+          <li><a href="#reviews">Last Event Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="navAuthArea">
+          <button class="btn btn-primary btn-sm btn-login-desktop" id="openLoginBtn" type="button">
+            Student Login
+          </button>
+        </div>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home">Home</a>
+      <a href="#events">Events Portal</a>
+      <a href="#magazine">The Green Pulse (Magazine)</a>
+      <a href="#reviews">Last Event Reviews</a>
+      <a href="#contact">Contact Us</a>
+      <button class="btn btn-primary btn-sm" id="mobileLoginBtn" type="button">Student Login</button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HOME / HERO SECTION
+       ===================================================================== -->
+  <main>
+    <section class="hero" id="home">
+      <!-- Floating Botanical SVG Accents -->
+      <svg class="hero-float one" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <path d="M100 180C100 120 40 110 30 40C95 45 110 100 100 180Z" fill="#40916C"/>
+        <path d="M100 180C105 115 150 95 170 30C120 55 100 100 100 180Z" fill="#1B4332"/>
+        <circle cx="62" cy="72" r="5" fill="#C9A24D"/>
+        <circle cx="138" cy="65" r="4" fill="#C9A24D"/>
+      </svg>
+      <svg class="hero-float two" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <path d="M100 190C90 120 30 90 20 20C100 35 120 105 100 190Z" fill="#52B788"/>
+        <path d="M100 190C115 110 165 80 185 15C130 45 105 105 100 190Z" fill="#1B4332"/>
+        <circle cx="100" cy="40" r="6" fill="#C9A24D"/>
+      </svg>
+
+      <div class="container hero-grid">
+        <div class="reveal is-visible">
+          <div class="eyebrow"><span class="dot"></span> Thakur College of Engineering &amp; Technology</div>
+          <h1 class="hero-title">
+            Engineering a <span>Greener</span>, Smarter Campus Future.
+          </h1>
+          <p class="hero-desc">
+            The official Eco-Tech initiative of TCET—uniting engineering innovation, sustainable campus drives, e-waste recovery, and botanical conservation led by passionate students and faculty mentors.
+          </p>
+          <div class="hero-ctas">
+            <a href="#events" class="btn btn-primary" data-jump-tab="register">Register for Events</a>
+            <a href="#magazine" class="btn btn-secondary">Read The Green Pulse</a>
+          </div>
+
+          <!-- Live Countdown Timer -->
+          <div class="countdown-card">
+            <div class="countdown-top">
+              <span>Next Flagship: Zero-Waste &amp; E-Waste Drive</span>
+              <span class="live-badge">Countdown</span>
+            </div>
+            <div class="countdown-grid">
+              <div class="cd-box">
+                <div class="cd-num" id="cdDays">00</div>
+                <div class="cd-label">Days</div>
+              </div>
+              <div class="cd-box">
+                <div class="cd-num" id="cdHours">00</div>
+                <div class="cd-label">Hours</div>
+              </div>
+              <div class="cd-box">
+                <div class="cd-num" id="cdMins">00</div>
+                <div class="cd-label">Mins</div>
+              </div>
+              <div class="cd-box">
+                <div class="cd-num" id="cdSecs">00</div>
+                <div class="cd-label">Secs</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual / Local Asset Slot (assets/poster.png) with SVG Fallback -->
+        <div class="hero-visual reveal is-visible">
+          <div class="asset-frame">
+            <img
+              src="assets/poster.png"
+              alt="TCET Green Club Eco-Tech Poster"
+              onerror="this.style.display='none'"
+            />
+            <div class="asset-fallback">
+              <svg width="108" height="108" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" stroke="#C9A24D" stroke-width="2" stroke-dasharray="6 5"/>
+                <circle cx="60" cy="60" r="40" fill="rgba(246,243,235,0.1)"/>
+                <path d="M60 90C60 58 34 52 28 28C56 30 66 56 60 90Z" fill="#52B788"/>
+                <path d="M60 90C62 56 86 48 94 24C70 36 60 58 60 90Z" fill="#F6F3EB"/>
+                <circle cx="60" cy="24" r="4" fill="#C9A24D"/>
+                <line x1="60" y1="90" x2="60" y2="100" stroke="#C9A24D" stroke-width="2.5"/>
+              </svg>
+              <h3>TCET Green Club</h3>
+              <p>Eco-Tech Botanical Parchment Edition • Empowering Sustainable Engineering since 2019</p>
+            </div>
+            <div class="poster-chip">
+              <div>
+                <strong>Annual Sustainability Summit</strong>
+                <span>TCET Auditorium • Kandivali East</span>
+              </div>
+              <span class="btn btn-gold btn-sm" style="cursor:default;">2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ANIMATED IMPACT STATS BAR
+         ===================================================================== -->
+    <section class="stats-bar" aria-label="Club impact statistics">
+      <div class="container">
+        <div class="stats-grid reveal">
+          <div class="stat-item">
+            <div class="stat-value" data-target="640" data-suffix="+">0</div>
+            <div class="stat-label">Active Members</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" data-target="1850" data-suffix="+">0</div>
+            <div class="stat-label">Trees Planted</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" data-target="420" data-suffix=" kg">0</div>
+            <div class="stat-label">E-Waste Recycled</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" data-target="38" data-suffix="+">0</div>
+            <div class="stat-label">Events Hosted</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3-PART EVENTS PORTAL
+         ===================================================================== -->
+    <section id="events">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow"><span class="dot"></span> Student Portal</div>
+          <h2>3-Part Events Portal</h2>
+          <p>Register for upcoming drives, explore our seasonal eco-tech calendar, or log in to inspect your attended events and participation badges.</p>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="tabs-bar reveal" role="tablist" aria-label="Events Portal Tabs">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="upcoming" type="button">
+            Upcoming Events
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="register" type="button">
+            Register (if not registered)
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="attended" type="button">
+            Events You Attended
+          </button>
+        </div>
+
+        <!-- TAB 1: UPCOMING EVENTS -->
+        <div class="tab-panel active" id="tab-upcoming" role="tabpanel">
+          <div class="filter-row">
+            <button class="filter-pill active" data-filter="All" type="button">All</button>
+            <button class="filter-pill" data-filter="Drives" type="button">Drives</button>
+            <button class="filter-pill" data-filter="Workshops" type="button">Workshops</button>
+            <button class="filter-pill" data-filter="Campus" type="button">Campus</button>
+          </div>
+          <div class="cards-grid" id="upcomingGrid"></div>
+        </div>
+
+        <!-- TAB 2: REGISTER -->
+        <div class="tab-panel" id="tab-register" role="tabpanel">
+          <div class="form-card">
+            <h3 style="margin-bottom:6px;">Event &amp; Volunteer Registration</h3>
+            <p style="color:var(--muted); margin-bottom:22px; font-size:0.94rem;">
+              Secure your spot for an upcoming TCET Green Club activity. Instant confirmation badge generated upon submission.
+            </p>
+            <form id="eventRegForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="regName">Full Name *</label>
+                  <input type="text" id="regName" placeholder="e.g., Sujal Pandey" required />
+                </div>
+                <div class="form-group">
+                  <label for="regEmail">College Email *</label>
+                  <input type="email" id="regEmail" placeholder="name@tcetmumbai.in" required />
+                </div>
+                <div class="form-group">
+                  <label for="regBranch">Year &amp; Branch *</label>
+                  <input type="text" id="regBranch" placeholder="e.g., FY AIML / SE COMPS" required />
+                </div>
+                <div class="form-group">
+                  <label for="regEvent">Select Event *</label>
+                  <select id="regEvent" required>
+                    <option value="">Choose an event...</option>
+                    <option value="Campus Zero-Waste & E-Waste Drive">Campus Zero-Waste &amp; E-Waste Drive</option>
+                    <option value="IoT Solar Sensor Workshop">IoT Solar Sensor Workshop</option>
+                    <option value="Sanjay Gandhi Park Plantation Drive">Sanjay Gandhi Park Plantation Drive</option>
+                    <option value="Green Architecture & Rainwater Audit">Green Architecture &amp; Rainwater Audit</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="regNote">Volunteer Role Preference (Optional)</label>
+                  <input type="text" id="regNote" placeholder="Logistics, Documentation, Tech Setup, etc." />
+                </div>
+              </div>
+              <div style="margin-top:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                <button type="submit" class="btn btn-primary">Confirm Registration</button>
+                <span id="regConfirmBadge" style="font-size:0.88rem; font-weight:600; color:var(--sage);"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 3: EVENTS YOU ATTENDED (GATED BY LOGIN) -->
+        <div class="tab-panel" id="tab-attended" role="tabpanel">
+          <div id="attendedContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SEPARATE MAGAZINE SECTION ("THE GREEN PULSE")
+         ===================================================================== -->
+    <section id="magazine" class="section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow"><span class="dot"></span> Club Publication</div>
+          <h2>The Green Pulse Magazine</h2>
+          <p>Our student-curated eco-tech journal covering campus sustainability audits, green engineering breakthroughs, and conservation stories.</p>
+        </div>
+
+        <!-- Featured Asset Banner (assets/header.png) -->
+        <div class="mag-banner reveal">
+          <div class="mag-poster-slot">
+            <img
+              src="assets/header.png"
+              alt="The Green Pulse Eco-Tech Header"
+              onerror="this.style.display='none'"
+            />
+            <div class="asset-fallback" style="padding:18px;">
+              <svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <rect x="8" y="10" width="48" height="44" rx="6" stroke="#C9A24D" stroke-width="2"/>
+                <path d="M32 42C32 28 20 26 18 18C30 18 35 28 32 42Z" fill="#52B788"/>
+                <path d="M32 42C33 27 44 24 47 16C36 20 32 29 32 42Z" fill="#F6F3EB"/>
+              </svg>
+              <strong style="margin-top:8px; font-family:var(--font-serif); font-size:1.1rem;">Vol. 04 • Issue 02</strong>
+            </div>
+          </div>
+          <div class="mag-banner-content">
+            <span class="eyebrow" style="margin-bottom:8px;">Featured Edition</span>
+            <h3>Designing Net-Zero Engineering Campuses</h3>
+            <p>Inside this issue: how TCET students mapped rooftop solar potential, built low-power soil moisture nodes for campus gardens, and diverted 420 kg of e-waste into certified recycling pipelines.</p>
+            <button class="btn btn-primary btn-sm" onclick="openMagazineModal(0)" type="button">Read Featured Issue</button>
+          </div>
+        </div>
+
+        <div class="cards-grid reveal" id="magazineGrid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LAST EVENT REVIEW & PHOTO UPLOAD BAR
+         ===================================================================== -->
+    <section id="reviews">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow"><span class="dot"></span> Feedback &amp; Gallery</div>
+          <h2>Last Event Review &amp; Photo Upload</h2>
+          <p>Share your experience from our recent <strong>Monsoon Sapling Drive</strong> and upload photos. Reviews are saved locally in your browser during review sessions.</p>
+        </div>
+
+        <div class="review-layout reveal">
+          <!-- Review Form -->
+          <div class="form-card" style="margin:0; max-width:none;">
+            <h3 style="margin-bottom:14px;">Submit Your Review</h3>
+            <form id="reviewForm">
+              <div class="form-group" style="margin-bottom:14px;">
+                <label for="revName">Your Name</label>
+                <input type="text" id="revName" placeholder="e.g., Aisha Sharma (SE IT)" required />
+              </div>
+
+              <div class="form-group" style="margin-bottom:14px;">
+                <label>Rating</label>
+                <div class="star-row" id="starRow" role="group" aria-label="Star rating">
+                  <button type="button" class="star-btn active" data-star="1" aria-label="1 star">★</button>
+                  <button type="button" class="star-btn active" data-star="2" aria-label="2 stars">★</button>
+                  <button type="button" class="star-btn active" data-star="3" aria-label="3 stars">★</button>
+                  <button type="button" class="star-btn active" data-star="4" aria-label="4 stars">★</button>
+                  <button type="button" class="star-btn active" data-star="5" aria-label="5 stars">★</button>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:14px;">
+                <label for="revText">Your Review</label>
+                <textarea id="revText" placeholder="What did you enjoy most about the last event?" required></textarea>
+              </div>
+
+              <div class="form-group" style="margin-bottom:18px;">
+                <label>Upload Event Photo (Optional)</label>
+                <div class="upload-zone" id="uploadZone">
+                  <input type="file" id="revPhoto" accept="image/*" style="display:none;" />
+                  <p style="font-size:0.88rem; color:var(--muted);">Click to select an image from your device (PNG/JPG)</p>
+                  <img id="revPreview" class="upload-preview" alt="Uploaded preview" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Post Review</button>
+            </form>
+          </div>
+
+          <!-- Submitted Reviews Feed -->
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="font-size:1.25rem;">Community Reviews</h3>
+              <span id="reviewCount" style="font-size:0.85rem; color:var(--muted); font-weight:600;"></span>
+            </div>
+            <div class="review-feed" id="reviewFeed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SEPARATE CONTACT US PANEL
+         ===================================================================== -->
+    <section id="contact" class="section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow"><span class="dot"></span> Official Desk</div>
+          <h2>Contact TCET Green Club</h2>
+          <p>Reach out to our faculty advisor or student core team for collaborations, sponsorships, and campus sustainability proposals.</p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-info-card">
+            <h3>Official Club Office</h3>
+            <p>Thakur College of Engineering &amp; Technology, A-Block, Thakur Village, Kandivali (East), Mumbai – 400101.</p>
+
+            <div class="info-list">
+              <div class="info-row">
+                <span class="info-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <div>
+                  <strong style="display:block; font-size:0.9rem;">Official Email</strong>
+                  <span style="font-size:0.86rem; color:rgba(246,243,235,0.82);">greenclub@tcetmumbai.in</span>
+                </div>
+              </div>
+              <div class="info-row">
+                <span class="info-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <div>
+                  <strong style="display:block; font-size:0.9rem;">Club Room</strong>
+                  <span style="font-size:0.86rem; color:rgba(246,243,235,0.82);">Room 408, Eco-Tech Desk, 4th Floor</span>
+                </div>
+              </div>
+            </div>
+
+            <h4 style="color:#F6F3EB; font-size:1rem; margin-bottom:10px;">Faculty &amp; Core Leadership</h4>
+            <div class="team-chips">
+              <div class="team-chip">
+                <strong>Faculty Advisor</strong>
+                <span>Prof. Environmental Cell</span>
+              </div>
+              <div class="team-chip">
+                <strong>Club Chairperson</strong>
+                <span>Student Executive Desk</span>
+              </div>
+              <div class="team-chip">
+                <strong>Tech &amp; Portal Lead</strong>
+                <span>FY AIML Coordinator</span>
+              </div>
+              <div class="team-chip">
+                <strong>Drives &amp; Outreach</strong>
+                <span>Volunteer Operations</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card" style="margin:0; max-width:none;">
+            <h3 style="margin-bottom:6px;">Send a Message</h3>
+            <p style="color:var(--muted); font-size:0.92rem; margin-bottom:18px;">We typically respond within one college working day.</p>
+            <form id="contactForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="cName">Your Name *</label>
+                  <input type="text" id="cName" placeholder="Full Name" required />
+                </div>
+                <div class="form-group">
+                  <label for="cEmail">Email *</label>
+                  <input type="email" id="cEmail" placeholder="you@tcetmumbai.in" required />
+                </div>
+                <div class="form-group full">
+                  <label for="cSubject">Subject *</label>
+                  <input type="text" id="cSubject" placeholder="Event Collaboration / Membership / Query" required />
+                </div>
+                <div class="form-group full">
+                  <label for="cMessage">Message *</label>
+                  <textarea id="cMessage" placeholder="Write your message here..." required></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top:18px;">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-family:var(--font-serif); color:#F6F3EB; font-size:1.05rem;">TCET Green Club</strong>
+        <div style="font-size:0.82rem; margin-top:2px;">Thakur College of Engineering &amp; Technology • Eco-Tech Botanical Portal</div>
+      </div>
+      <div style="font-size:0.82rem; color:rgba(246,243,235,0.72);">
+        © 2026 TCET Green Club. Prototype built for official review.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       LOGIN MODAL
+       ===================================================================== -->
+  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal">
+      <button class="modal-close" type="button" data-close-modal="loginModal" aria-label="Close modal">×</button>
+      <div class="eyebrow" style="margin-bottom:10px;"><span class="dot"></span> Member Portal</div>
+      <h3 id="loginModalTitle" style="font-size:1.5rem; margin-bottom:6px;">Demo Student Login</h3>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:18px;">
+        Sign in to unlock <strong>Events You Attended</strong> and view your participation badges.
+      </p>
+      <form id="loginForm">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="loginName">Student Name</label>
+          <input type="text" id="loginName" placeholder="e.g., Sujal Pandey" required />
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="loginBranch">Year &amp; Branch</label>
+          <input type="text" id="loginBranch" placeholder="e.g., FY AIML" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-bottom:10px;">Sign In</button>
+        <button type="button" class="btn btn-gold" id="useDemoBtn" style="width:100%;">
+          Use Demo Student Credentials
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAGAZINE READER MODAL
+       ===================================================================== -->
+  <div class="modal-backdrop" id="magModal" role="dialog" aria-modal="true" aria-labelledby="magModalTitle">
+    <div class="modal modal-lg">
+      <button class="modal-close" type="button" data-close-modal="magModal" aria-label="Close modal">×</button>
+      <span class="eyebrow" id="magModalIssue" style="margin-bottom:10px;">Issue Preview</span>
+      <h3 id="magModalTitle" style="font-size:1.6rem; margin-bottom:8px;">Article Title</h3>
+      <div id="magModalAuthor" style="font-size:0.86rem; color:var(--sage); font-weight:600; margin-bottom:16px;"></div>
+      <div id="magModalBody" style="color:var(--charcoal); font-size:0.98rem; line-height:1.7;"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       IMAGE LIGHTBOX MODAL
+       ===================================================================== -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="modal modal-lg" style="background:transparent; border:none; box-shadow:none; padding:0; text-align:center;">
+      <button class="modal-close" type="button" data-close-modal="lightboxModal" aria-label="Close lightbox" style="top:-12px; right:0;">×</button>
+      <img id="lightboxImg" class="lightbox-img" src="" alt="Full preview" />
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       VANILLA JAVASCRIPT — STATE, ANIMATIONS, STORAGE & INTERACTIONS
+       ===================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------
+         Data Definitions
+         ----------------------------- */
+      const UPCOMING_EVENTS = [
+        {
+          id: 1,
+          title: "Campus Zero-Waste & E-Waste Drive",
+          category: "Drives",
+          date: "Jan 18, 2027 • 9:30 AM",
+          venue: "TCET Quadrangle, A-Block",
+          desc: "Bring old chargers, batteries, and electronics for certified eco-friendly recycling and earn green volunteer credits.",
+          bg: "linear-gradient(135deg, #1B4332, #2D6A4F)",
+          icon: `<path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.7 1.7 0 0 0-.02-1.73l-3.95-6.64"/><path d="m9.5 6.5 2.5-4.3 2.5 4.3"/>`
+        },
+        {
+          id: 2,
+          title: "IoT Solar Sensor Workshop",
+          category: "Workshops",
+          date: "Feb 02, 2027 • 2:00 PM",
+          venue: "Lab 304, Tech Wing",
+          desc: "Hands-on engineering session building solar-powered soil moisture monitors for campus botanical beds.",
+          bg: "linear-gradient(135deg, #2D5A47, #40916C)",
+          icon: `<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/>`
+        },
+        {
+          id: 3,
+          title: "Green Campus Biodiversity Walk",
+          category: "Campus",
+          date: "Feb 14, 2027 • 7:45 AM",
+          venue: "Main Gate Assembly",
+          desc: "Guided morning cataloging of native flora and bird species around the TCET campus and adjacent reserve.",
+          bg: "linear-gradient(135deg, #1E3A2F, #52B788)",
+          icon: `<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/>`
+        }
+      ];
+
+      const ATTENDED_EVENTS = [
+        {
+          title: "Monsoon Sapling Drive 2026",
+          date: "Jul 26, 2026",
+          role: "Student Volunteer",
+          hours: "4 Eco-Hours",
+          badge: "Tree Steward"
+        },
+        {
+          title: "Sustainable PCB & E-Waste Seminar",
+          date: "Sep 14, 2026",
+          role: "Participant",
+          hours: "2 Eco-Hours",
+          badge: "Eco-Tech Learner"
+        },
+        {
+          title: "Plastic-Free Campus Audit",
+          date: "Nov 08, 2026",
+          role: "Survey Team",
+          hours: "3 Eco-Hours",
+          badge: "Campus Auditor"
+        }
+      ];
+
+      const MAGAZINE_ISSUES = [
+        {
+          issue: "Vol. 04 • Issue 02",
+          title: "Net-Zero Engineering Campuses",
+          author: "By Green Club Editorial Desk",
+          summary: "Mapping rooftop solar potential, rainwater harvesting grids, and student-built IoT irrigation across TCET.",
+          body: `<p style="margin-bottom:12px;">Engineering colleges consume significant energy for labs, cooling, and classrooms. Our student audit mapped over 1,400 sq.m. of unshaded rooftop space suitable for photovoltaic arrays.</p><p style="margin-bottom:12px;">Paired with low-cost soil moisture sensors developed by first-year students, the campus garden reduced manual watering waste by an estimated 28% during the post-monsoon quarter.</p><p><strong>Takeaway:</strong> Small, data-backed student prototypes can deliver measurable sustainability wins when supported by faculty leadership.</p>`
+        },
+        {
+          issue: "Vol. 04 • Issue 01",
+          title: "Inside the E-Waste Recovery Loop",
+          author: "By Hardware Sustainability Team",
+          summary: "What happens to discarded lab cables, batteries, and circuit boards after our annual collection drive?",
+          body: `<p style="margin-bottom:12px;">Every semester, hundreds of worn-out chargers, USB hubs, and dead cells end up in mixed landfill bins. During our last cycle, TCET Green Club collected <strong>420 kg of e-waste</strong> in coordination with authorized recyclers.</p><p>Proper segregation prevents heavy metals from leaching into soil and recovers reusable copper and silicon safely.</p>`
+        },
+        {
+          issue: "Vol. 03 • Special",
+          title: "Urban Native Flora Guide",
+          author: "By Botanical Conservation Cell",
+          summary: "A field guide to the drought-resistant native trees and pollinators thriving in Kandivali East.",
+          body: `<p style="margin-bottom:12px;">Native species such as Neem, Bakul, and Peepal support local birdlife and require far less irrigation than ornamental exotic plants.</p><p>Use this seasonal checklist during our campus plantation drives to pick saplings with the highest survival rate.</p>`
+        }
+      ];
+
+      const DEFAULT_REVIEWS = [
+        {
+          name: "Riya Deshmukh (SE COMPS)",
+          rating: 5,
+          text: "The Monsoon Sapling Drive was super well-organized! Loved the morning briefing and eco-tech mapping checklist.",
+          photo: ""
+        },
+        {
+          name: "Arjun Nair (FY AIML)",
+          rating: 4,
+          text: "Great energy from the volunteers and faculty mentors. Excited for the upcoming E-Waste & Zero-Waste Drive!",
+          photo: ""
+        }
+      ];
+
+      /* -----------------------------
+         State
+         ----------------------------- */
+      let currentUser = JSON.parse(localStorage.getItem("tcet_gc_user") || "null");
+      let reviews = JSON.parse(localStorage.getItem("tcet_gc_reviews") || "null") || DEFAULT_REVIEWS;
+      let selectedRating = 5;
+      let pendingPhotoData = "";
+
+      /* -----------------------------
+         Toast Helper
+         ----------------------------- */
+      function showToast(msg) {
+        const container = document.getElementById("toastContainer");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 300ms ease";
+          setTimeout(() => el.remove(), 320);
+        }, 3200);
+      }
+
+      /* -----------------------------
+         Navbar Scroll & Mobile Menu
+         ----------------------------- */
+      const navbar = document.getElementById("navbar");
+      const hamburgerBtn = document.getElementById("hamburgerBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      window.addEventListener("scroll", () => {
+        navbar.classList.toggle("scrolled", window.scrollY > 18);
+      });
+
+      hamburgerBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("open");
+      });
+
+      mobileMenu.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => mobileMenu.classList.remove("open"));
+      });
+
+      /* -----------------------------
+         Countdown Timer (30 Days from Now)
+         ----------------------------- */
+      const targetDate = new Date(Date.now() + 31 * 24 * 60 * 60 * 1000 + 6 * 3600 * 1000);
+      function updateCountdown() {
+        const diff = Math.max(0, targetDate - new Date());
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* -----------------------------
+         Scroll Reveal & Animated Counters
+         ----------------------------- */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              // Animate stat counters inside this element if present
+              entry.target.querySelectorAll("[data-target]").forEach(animateCounter);
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.16 }
+      );
+
+      document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+      function animateCounter(el) {
+        if (el.dataset.counted) return;
+        el.dataset.counted = "1";
+        const target = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix || "";
+        const duration = 1200;
+        const start = performance.now();
+
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * target).toLocaleString() + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      /* -----------------------------
+         Upcoming Events & Filters
+         ----------------------------- */
+      function renderUpcoming(filter = "All") {
+        const grid = document.getElementById("upcomingGrid");
+        const list = filter === "All"
+          ? UPCOMING_EVENTS
+          : UPCOMING_EVENTS.filter((e) => e.category === filter);
+
+        grid.innerHTML = list.map((ev) => `
+          <article class="card">
+            <div class="card-art" style="background:${ev.bg};">
+              <span class="card-tag">${ev.category}</span>
+              <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="rgba(246,243,235,0.9)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                ${ev.icon}
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3>${ev.title}</h3>
+              <div class="card-meta">
+                <span>${ev.date}</span>
+                <span>${ev.venue}</span>
+              </div>
+              <p>${ev.desc}</p>
+              <button class="btn btn-primary btn-sm" type="button" data-quick-reg="${ev.title}">
+                Quick Register
+              </button>
+            </div>
+          </article>
+        `).join("");
+
+        grid.querySelectorAll("[data-quick-reg]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.getElementById("regEvent").value = btn.dataset.quickReg;
+            switchTab("register");
+            document.getElementById("events").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+      }
+
+      document.querySelectorAll(".filter-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          renderUpcoming(pill.dataset.filter);
+        });
+      });
+
+      /* -----------------------------
+         3-Part Tabs
+         ----------------------------- */
+      function switchTab(tabName) {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          const active = b.dataset.tab === tabName;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll(".tab-panel").forEach((p) => {
+          p.classList.toggle("active", p.id === "tab-" + tabName);
+        });
+        if (tabName === "attended") renderAttended();
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll("[data-jump-tab]").forEach((el) => {
+        el.addEventListener("click", () => switchTab(el.dataset.jumpTab));
+      });
+
+      /* -----------------------------
+         Auth & Events You Attended
+         ----------------------------- */
+      function updateAuthUI() {
+        const area = document.getElementById("navAuthArea");
+        const mobileBtn = document.getElementById("mobileLoginBtn");
+
+        if (currentUser) {
+          const initials = currentUser.name.split(" ").map((s) => s[0]).join("").slice(0, 2).toUpperCase();
+          area.innerHTML = `
+            <div class="user-pill">
+              <span class="user-avatar">${initials}</span>
+              <span>${currentUser.name}</span>
+              <button type="button" id="logoutBtn" style="border:none; background:none; color:var(--danger); font-weight:700; cursor:pointer; margin-left:4px;" title="Log out">✕</button>
+            </div>
+          `;
+          document.getElementById("logoutBtn").addEventListener("click", logout);
+          mobileBtn.textContent = `Logout (${currentUser.name})`;
+          mobileBtn.onclick = logout;
+        } else {
+          area.innerHTML = `<button class="btn btn-primary btn-sm btn-login-desktop" id="openLoginBtn" type="button">Student Login</button>`;
+          document.getElementById("openLoginBtn").addEventListener("click", () => openModal("loginModal"));
+          mobileBtn.textContent = "Student Login";
+          mobileBtn.onclick = () => {
+            mobileMenu.classList.remove("open");
+            openModal("loginModal");
+          };
+        }
+        renderAttended();
+      }
+
+      function renderAttended() {
+        const box = document.getElementById("attendedContainer");
+        if (!currentUser) {
+          box.innerHTML = `
+            <div class="locked-gate">
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#C9A24D" stroke-width="1.8" style="margin:0 auto;">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <h3>Member Login Required</h3>
+              <p>Sign in with your student account (or use our one-click demo student login) to view your attended events and participation badges.</p>
+              <button class="btn btn-primary" type="button" id="gateLoginBtn">Open Student Login</button>
+            </div>
+          `;
+          document.getElementById("gateLoginBtn").addEventListener("click", () => openModal("loginModal"));
+          return;
+        }
+
+        box.innerHTML = `
+          <div style="text-align:center; margin-bottom:20px; color:var(--muted);">
+            Showing verified eco-history for <strong style="color:var(--forest-deep);">${currentUser.name}</strong> (${currentUser.branch})
+          </div>
+          <div class="cards-grid">
+            ${ATTENDED_EVENTS.map((ev) => `
+              <article class="card">
+                <div class="card-body">
+                  <span class="eyebrow" style="align-self:flex-start; margin-bottom:10px;">${ev.badge}</span>
+                  <h3>${ev.title}</h3>
+                  <div class="card-meta">
+                    <span>${ev.date}</span>
+                    <span>${ev.role} • ${ev.hours}</span>
+                  </div>
+                  <p>Thank you for contributing to TCET's sustainability milestones.</p>
+                  <button class="btn btn-secondary btn-sm" type="button" onclick="alertBadge('${ev.title}', '${ev.badge}')">
+                    View Demo Badge
+                  </button>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      window.alertBadge = function (title, badge) {
+        showToast(`Verified Badge: "${badge}" for ${title}`);
+      };
+
+      function logout() {
+        currentUser = null;
+        localStorage.removeItem("tcet_gc_user");
+        updateAuthUI();
+        showToast("Signed out of Student Portal.");
+      }
+
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("loginName").value.trim();
+        const branch = document.getElementById("loginBranch").value.trim();
+        if (!name || !branch) return;
+        currentUser = { name, branch };
+        localStorage.setItem("tcet_gc_user", JSON.stringify(currentUser));
+        closeModal("loginModal");
+        updateAuthUI();
+        showToast(`Welcome, ${name}! Events You Attended unlocked.`);
+      });
+
+      document.getElementById("useDemoBtn").addEventListener("click", () => {
+        document.getElementById("loginName").value = "Sujal Pandey";
+        document.getElementById("loginBranch").value = "FY AIML";
+        document.getElementById("loginForm").dispatchEvent(new Event("submit"));
+      });
+
+      /* -----------------------------
+         Event Registration Form
+         ----------------------------- */
+      document.getElementById("eventRegForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const branch = document.getElementById("regBranch").value.trim();
+        const event = document.getElementById("regEvent").value;
+
+        if (!name || !email || !branch || !event) {
+          showToast("Please complete all required registration fields.");
+          return;
+        }
+        const badge = document.getElementById("regConfirmBadge");
+        badge.textContent = `✓ Registered: ${name} for "${event}"`;
+        showToast(`Confirmed! See you at ${event}.`);
+        e.target.reset();
+      });
+
+      /* -----------------------------
+         Magazine Cards & Reader Modal
+         ----------------------------- */
+      function renderMagazine() {
+        const grid = document.getElementById("magazineGrid");
+        grid.innerHTML = MAGAZINE_ISSUES.map((m, idx) => `
+          <article class="card">
+            <div class="card-body">
+              <span class="eyebrow" style="align-self:flex-start; margin-bottom:10px;">${m.issue}</span>
+              <h3>${m.title}</h3>
+              <div class="card-meta"><span>${m.author}</span></div>
+              <p>${m.summary}</p>
+              <button class="btn btn-secondary btn-sm" type="button" onclick="openMagazineModal(${idx})">
+                Read Issue
+              </button>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      window.openMagazineModal = function (index) {
+        const m = MAGAZINE_ISSUES[index];
+        if (!m) return;
+        document.getElementById("magModalIssue").textContent = m.issue;
+        document.getElementById("magModalTitle").textContent = m.title;
+        document.getElementById("magModalAuthor").textContent = m.author;
+        document.getElementById("magModalBody").innerHTML = m.body;
+        openModal("magModal");
+      };
+
+      /* -----------------------------
+         Reviews, Photo Upload & Lightbox
+         ----------------------------- */
+      const starBtns = document.querySelectorAll(".star-btn");
+      starBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedRating = parseInt(btn.dataset.star, 10);
+          starBtns.forEach((b) => {
+            b.classList.toggle("active", parseInt(b.dataset.star, 10) <= selectedRating);
+          });
+        });
+      });
+
+      const uploadZone = document.getElementById("uploadZone");
+      const revPhoto = document.getElementById("revPhoto");
+      const revPreview = document.getElementById("revPreview");
+
+      uploadZone.addEventListener("click", () => revPhoto.click());
+      revPhoto.addEventListener("change", () => {
+        const file = revPhoto.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          pendingPhotoData = ev.target.result;
+          revPreview.src = pendingPhotoData;
+          revPreview.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function renderReviews() {
+        const feed = document.getElementById("reviewFeed");
+        document.getElementById("reviewCount").textContent = `${reviews.length} review${reviews.length === 1 ? "" : "s"}`;
+        feed.innerHTML = reviews.map((r, idx) => `
+          <div class="review-item">
+            <div class="review-head">
+              <strong>${r.name}</strong>
+              <span class="review-stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
+            </div>
+            <p style="font-size:0.93rem; color:var(--muted);">${r.text}</p>
+            ${r.photo ? `<img class="review-photo" src="${r.photo}" alt="Event photo by ${r.name}" data-lightbox="${idx}" />` : ""}
+          </div>
+        `).join("");
+
+        feed.querySelectorAll("[data-lightbox]").forEach((img) => {
+          img.addEventListener("click", () => {
+            document.getElementById("lightboxImg").src = img.src;
+            openModal("lightboxModal");
+          });
+        });
+      }
+
+      document.getElementById("reviewForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("revName").value.trim();
+        const text = document.getElementById("revText").value.trim();
+        if (!name || !text) return;
+        reviews.unshift({ name, rating: selectedRating, text, photo: pendingPhotoData });
+        localStorage.setItem("tcet_gc_reviews", JSON.stringify(reviews));
+        renderReviews();
+        e.target.reset();
+        pendingPhotoData = "";
+        revPreview.style.display = "none";
+        showToast("Thank you! Your review has been posted.");
+      });
+
+      /* -----------------------------
+         Contact Form
+         ----------------------------- */
+      document.getElementById("contactForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("cName").value.trim();
+        showToast(`Message received from ${name}. Our team will reply soon!`);
+        e.target.reset();
+      });
+
+      /* -----------------------------
+         Modal Helpers
+         ----------------------------- */
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+      });
+      document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+        bd.addEventListener("click", (e) => {
+          if (e.target === bd) bd.classList.remove("open");
+        });
+      });
+
+      /* -----------------------------
+         Initialize App
+         ----------------------------- */
+      renderUpcoming("All");
+      renderMagazine();
+      renderReviews();
+      updateAuthUI();
+    })();
+  </script>
+</body>
+</html>
